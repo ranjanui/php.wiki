@@ -205,4 +205,131 @@ echo "Position of world in string: " . strpos($string, "world");
 ?>
 
 ```
+```
+//returning a part of string
+<?php
+$string = "Hello world!";
+$startPos = strpos($string, "world");
+$length = strlen("world");
+$substring = substr($string, $startPos, $length);
+echo "A specific part of the string: " . $substring;
+?>
+```
 
+#### Array
+```
+<?php
+ $array = array();
+?>
+
+<?php
+ $animals = array("Monkey", "Lion", "Turtle", "Horse");
+?>
+
+<?php
+ $animals = array("Monkey", "Lion", "Turtle", "Horse");
+ echo $animals[2];
+?>
+
+<?php
+ $animals = array(2 => "Monkey", "Lion", "Turtle", "Horse");
+ echo $animals[2];
+?>
+
+<?php
+ $namesAndAges = array("John Doe" => 45, "Jane Doe" => 33, "Dog Doe" => 11);
+ echo "The age of Jane Doe: " . $namesAndAges["Jane Doe"];
+?>
+```
+
+###### Multidimention Array
+```
+<?php
+$contacts = array();
+
+$contacts["Friends"] = array("Me", "John Doe");
+$contacts["Family"] = array("Mom", "Dad");
+$contacts["Enemies"] = array("Stalin", "Hitler");
+
+foreach($contacts as $categoryName => $value)
+{
+    echo "<b>" . $categoryName . ":</b><br />";
+    foreach($contacts[$categoryName] as $name)
+    {
+        echo $name . "<br />";
+    }
+    echo "<br />";
+}
+?>
+```
+##### Implode and Explode
+* explode -> string to array, using some saparator
+* Implode -> array to string, using some saparator
+```
+<?php
+$values = "Rabbit|Whale|Penguin|Bird";
+
+$array = explode("|", $values);
+print_r($array);
+
+echo "<br /><br />";
+
+$string = implode(" and ", $array);
+echo $string;
+?>
+```
+
+##### in_array() method
+```
+<?php
+$animals = array("Dog", "Tiger", "Snake", "Goat");
+if(in_array("Snake", $animals))
+    echo "Snake is in the array!";
+else
+    echo "No snake in the array!";
+?>
+```
+
+##### array_unique() method
+```
+<?php
+$array = array("Dog", "Tiger", "Snake", "Dog");
+
+echo "Animals in array:<br />";
+foreach($array as $value)
+    echo $value . "<br />";
+
+echo "<br />";
+
+$array = array_unique($array);
+
+echo "Animals in unique array:<br />";
+foreach($array as $value)
+    echo $value . "<br />";
+?>
+```
+
+##### array_rand() method
+```
+<?php
+$animals = array("Dog", "Tiger", "Snake", "Goat");
+$randomAnimal = $animals[array_rand($animals, 1)];
+echo "Random animal: " . $randomAnimal;
+?>
+```
+
+##### sort() / array_reverse()
+```
+<?php
+$animals = array("Dog", "Tiger", "Snake", "Goat", "Rabbit", "Whale", "Bird");
+echo "Unsorted animals: " . implode(", ", $animals);
+echo "<br /><br />";
+
+sort($animals);
+echo "Sorted animals: " . implode(", ", $animals);
+echo "<br /><br />";
+
+$animals = array_reverse($animals);
+echo "Sorted animals, descending order: " . implode(", ", $animals);
+?>
+```
